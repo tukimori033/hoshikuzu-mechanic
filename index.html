@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#b9f2f2"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon.svg">
-<title>星屑メカニカ</title>
+<title>エアロミスティーク</title>
 <style>
 :root{color-scheme:light;--ink:#24566b;--blue:#42b8cf;--mint:#8bdccf;--glass:rgba(246,255,255,.94);--edge:#72c7d0}
 *{box-sizing:border-box;image-rendering:pixelated}
@@ -15,17 +15,17 @@ h1{margin:0;font-size:23px;letter-spacing:.08em;text-shadow:2px 2px #a4e7e2}head
 .panel{background:var(--glass);border:3px solid #75cbd2;border-radius:4px;padding:14px;margin:14px 0;box-shadow:5px 5px 0 rgba(65,153,174,.22)}
 .creature{height:190px;border:3px solid #8bd6dd;border-radius:3px;background-color:#c5f5f4;background-image:linear-gradient(90deg,rgba(255,255,255,.3) 1px,transparent 1px),linear-gradient(rgba(255,255,255,.3) 1px,transparent 1px),linear-gradient(135deg,#b5eefa,#e4fff8);background-size:8px 8px,8px 8px,auto;display:grid;place-items:center;position:relative;overflow:hidden}
 .creature:before,.creature:after{content:'✦';position:absolute;color:#fff;font-size:24px;text-shadow:2px 2px #73cbd4}.creature:before{top:16px;left:25px}.creature:after{right:28px;bottom:18px}
-.pet{width:112px;height:112px;object-fit:contain;image-rendering:pixelated;filter:drop-shadow(4px 4px 0 rgba(54,128,157,.22));z-index:1}
+.pet{width:112px;height:112px;object-fit:contain;image-rendering:pixelated;filter:drop-shadow(4px 4px 0 rgba(54,128,157,.22));z-index:1}.creature.evolving .pet{animation:evolveFlash 1.25s steps(6,end)}@keyframes evolveFlash{0%{transform:scale(1);filter:brightness(1)}25%{transform:scale(1.25);filter:brightness(2) drop-shadow(0 0 12px #fff)}55%{transform:scale(.7);filter:brightness(2)}100%{transform:scale(1);filter:brightness(1)}}.evo-tag{position:absolute;z-index:2;top:8px;right:8px;background:#fff;border:2px solid #72c7d0;padding:4px 7px;font-size:10px;font-weight:bold;color:#28768a}.area-list{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:10px}.area-btn{font-size:11px;padding:10px 5px}.area-btn.selected{background:#8de1d7;border-color:#3b9eae}.area-btn:disabled{opacity:.45}.dex-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.dex-card{border:2px solid #b4e5e3;background:#e8fafa;padding:7px 4px;text-align:center;min-height:92px}.dex-card.locked{filter:grayscale(1);opacity:.5}.dex-sprite{height:42px;width:42px;object-fit:contain;image-rendering:pixelated;display:block;margin:0 auto 5px}.dex-card b{font-size:11px}.dex-card small{display:block;font-size:9px;color:#7298a3}.evo-note{font-size:11px;line-height:1.6;background:#e5fafa;border:2px dashed #82cbd1;padding:9px;margin-top:9px}
 .name{font-size:21px;font-weight:900;margin:12px 0 2px;letter-spacing:.04em}.sub{font-size:12px;color:#56899a;line-height:1.6}.stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}.stat{background:#e4f8f7;border:2px solid #b4e5e3;border-radius:3px;padding:9px}.stat small{display:block;color:#7298a3;font-size:11px}.stat b{font-size:18px}
 .bar{height:10px;background:#c8e5e6;border:2px solid #a7d7dc;border-radius:0;overflow:hidden;margin-top:5px}.bar i{display:block;height:100%;background:repeating-linear-gradient(90deg,#55bed2 0 6px,#8be0c8 6px 12px);border-radius:0}
 .actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}button{border:2px solid #65b9c9;border-radius:3px;padding:12px 8px;font-weight:900;color:#245b70;background:repeating-linear-gradient(135deg,#e5fffb 0 8px,#d4f4f7 8px 16px);box-shadow:3px 3px 0 #a0dce0;font-family:inherit;font-size:13px}button:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #a0dce0}button:disabled{opacity:.4}.primary{background:repeating-linear-gradient(135deg,#72d2d6 0 8px,#8fe0d0 8px 16px);color:#174f65}.wide{width:100%;margin-top:9px}.log{background:#e5fafa;border:2px dashed #82cbd1;border-radius:3px;padding:12px;font-size:13px;min-height:50px;line-height:1.6}.section{font-weight:900;margin-bottom:10px;letter-spacing:.04em}.tiny{font-size:11px;color:#7296a2}input{border:2px solid #9bd8dc;background:#f8ffff;border-radius:2px;padding:9px;color:var(--ink);width:100%;margin-top:6px;font-family:inherit}footer{text-align:center;color:#6e9fa9;font-size:10px;padding:14px;letter-spacing:.05em}
 .pixel-scene{width:100%;height:100%;object-fit:cover;image-rendering:pixelated}.battle-art{width:100%;height:100%;object-fit:contain;image-rendering:pixelated}
 </style>
 </head><body>
-<header><h1>✧ 星屑メカニカ ✧</h1><p>FRUTIGER AERO · CREATURE LIFE RPG</p></header>
+<header><h1>✧ エアロミスティーク ✧</h1><p>FRUTIGER AERO · CREATURE LIFE RPG</p></header>
 <main class="wrap">
 <section class="panel">
-<div class="creature"><img class="pet" id="pet" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgc2hhcGUtcmVuZGVyaW5nPSJjcmlzcEVkZ2VzIj4KPHJlY3QgeD0iMjgiIHk9IjQiIHdpZHRoPSI4IiBoZWlnaHQ9IjgiIGZpbGw9IiM1YWFlYzQiLz48cmVjdCB4PSIyNCIgeT0iMTAiIHdpZHRoPSIxNiIgaGVpZ2h0PSI2IiBmaWxsPSIjZWFmZmZmIi8+PHJlY3QgeD0iMTIiIHk9IjE4IiB3aWR0aD0iNDAiIGhlaWdodD0iMzAiIGZpbGw9IiM0YTlkYjUiLz48cmVjdCB4PSIxNiIgeT0iMTQiIHdpZHRoPSIzMiIgaGVpZ2h0PSIzNCIgZmlsbD0iI2RmZmNmZiIvPjxyZWN0IHg9IjIwIiB5PSIyMCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjIwIiBmaWxsPSIjYTllZGYwIi8+PHJlY3QgeD0iMjIiIHk9IjI0IiB3aWR0aD0iNiIgaGVpZ2h0PSI2IiBmaWxsPSIjMTQ3YjliIi8+PHJlY3QgeD0iMzYiIHk9IjI0IiB3aWR0aD0iNiIgaGVpZ2h0PSI2IiBmaWxsPSIjMTQ3YjliIi8+PHJlY3QgeD0iMjgiIHk9IjM0IiB3aWR0aD0iOCIgaGVpZ2h0PSIzIiBmaWxsPSIjZmZmZmZmIi8+PHJlY3QgeD0iNiIgeT0iMjQiIHdpZHRoPSI4IiBoZWlnaHQ9IjE2IiBmaWxsPSIjNWJjN2QyIi8+PHJlY3QgeD0iNTAiIHk9IjI0IiB3aWR0aD0iOCIgaGVpZ2h0PSIxNiIgZmlsbD0iIzViYzdkMiIvPjxyZWN0IHg9IjE4IiB5PSI0OCIgd2lkdGg9IjEwIiBoZWlnaHQ9IjgiIGZpbGw9IiM0YTlkYjUiLz48cmVjdCB4PSIzNiIgeT0iNDgiIHdpZHRoPSIxMCIgaGVpZ2h0PSI4IiBmaWxsPSIjNGE5ZGI1Ii8+PHJlY3QgeD0iMjQiIHk9IjE2IiB3aWR0aD0iNCIgaGVpZ2h0PSI0IiBmaWxsPSIjZmZmZmZmIi8+PHJlY3QgeD0iMzYiIHk9IjE2IiB3aWR0aD0iNCIgaGVpZ2h0PSI0IiBmaWxsPSIjZmZmZmZmIi8+PHJlY3QgeD0iNCIgeT0iMTIiIHdpZHRoPSI0IiBoZWlnaHQ9IjQiIGZpbGw9IiNmZmZmZmYiLz48cmVjdCB4PSI1NiIgeT0iOCIgd2lkdGg9IjQiIGhlaWdodD0iNCIgZmlsbD0iI2ZmZmZmZiIvPgo8L3N2Zz4K" alt="ドット絵の機械生命体"></div>
+<div class="creature" id="petStage"><span class="evo-tag" id="evoTag">BABY / Lv.1</span><img class="pet" id="pet" src="assets/pet-bot.svg" alt="ドット絵の機械生命体"></div>
 <div class="name" id="petname">ルミナ</div><div class="sub" id="species">機械生命体・水属性　/　Lv.1</div>
 <label class="tiny">なまえをつける<input id="nameInput" maxlength="12" value="ルミナ"></label>
 <div class="stats">
@@ -39,23 +39,154 @@ h1{margin:0;font-size:23px;letter-spacing:.08em;text-shadow:2px 2px #a4e7e2}head
 <button onclick="rest()">☾ おやすみ</button><button onclick="snack()">◇ ゼリー (5◇)</button>
 </div>
 </section>
-<section class="panel"><div class="section">◇ フィールド探索</div><div class="creature" style="height:112px"><img class="pixel-scene" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMjAgMTIwIiBzaGFwZS1yZW5kZXJpbmc9ImNyaXNwRWRnZXMiPgo8cmVjdCB3aWR0aD0iMzIwIiBoZWlnaHQ9IjEyMCIgZmlsbD0iI2JjZWZmNCIvPjxyZWN0IHk9Ijc2IiB3aWR0aD0iMzIwIiBoZWlnaHQ9IjQ0IiBmaWxsPSIjNjhjYmQyIi8+PHJlY3QgeT0iODgiIHdpZHRoPSIzMjAiIGhlaWdodD0iMzIiIGZpbGw9IiM5YmU3ZGYiLz48cmVjdCB4PSIwIiB5PSI5NiIgd2lkdGg9IjMyMCIgaGVpZ2h0PSI0IiBmaWxsPSIjZThmZmZmIi8+PHJlY3QgeD0iMjAiIHk9IjIwIiB3aWR0aD0iNDAiIGhlaWdodD0iOCIgZmlsbD0iI2ZmZiIvPjxyZWN0IHg9IjEyIiB5PSIyOCIgd2lkdGg9IjU2IiBoZWlnaHQ9IjgiIGZpbGw9IiNmZmYiLz48cmVjdCB4PSIyMjgiIHk9IjEyIiB3aWR0aD0iNTIiIGhlaWdodD0iOCIgZmlsbD0iI2ZmZiIvPjxyZWN0IHg9IjIyMCIgeT0iMjAiIHdpZHRoPSI2OCIgaGVpZ2h0PSI4IiBmaWxsPSIjZmZmIi8+PHJlY3QgeD0iMTAwIiB5PSI1MiIgd2lkdGg9IjEyMCIgaGVpZ2h0PSIyOCIgZmlsbD0iIzY4YjhjOSIvPjxyZWN0IHg9IjExMiIgeT0iNDAiIHdpZHRoPSI5NiIgaGVpZ2h0PSIyMCIgZmlsbD0iI2RmZmZmZiIvPjxyZWN0IHg9IjEyNCIgeT0iMjgiIHdpZHRoPSI3MiIgaGVpZ2h0PSIxNiIgZmlsbD0iIzhkZGJkYyIvPjxyZWN0IHg9IjE0MCIgeT0iMTIiIHdpZHRoPSI0MCIgaGVpZ2h0PSIyMCIgZmlsbD0iI2VhZmZmZiIvPjxyZWN0IHg9IjE0OCIgeT0iNCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjEyIiBmaWxsPSIjZmZmZmZmIi8+PHJlY3QgeD0iMTI2IiB5PSI1NCIgd2lkdGg9IjE2IiBoZWlnaHQ9IjEyIiBmaWxsPSIjNDJhN2JjIi8+PHJlY3QgeD0iMTc4IiB5PSI1NCIgd2lkdGg9IjE2IiBoZWlnaHQ9IjEyIiBmaWxsPSIjNDJhN2JjIi8+PHJlY3QgeD0iMzIiIHk9IjcyIiB3aWR0aD0iMjQiIGhlaWdodD0iOCIgZmlsbD0iIzNmYTZiOSIvPjxyZWN0IHg9IjI2NCIgeT0iNjQiIHdpZHRoPSIyOCIgaGVpZ2h0PSIxMiIgZmlsbD0iIzNmYTZiOSIvPjxyZWN0IHg9IjQ0IiB5PSI2NCIgd2lkdGg9IjgiIGhlaWdodD0iOCIgZmlsbD0iI2ZmZiIvPjxyZWN0IHg9IjI3NiIgeT0iNTYiIHdpZHRoPSI4IiBoZWlnaHQ9IjgiIGZpbGw9IiNmZmYiLz48cmVjdCB4PSI4MCIgeT0iMTAwIiB3aWR0aD0iOCIgaGVpZ2h0PSI4IiBmaWxsPSIjZWFmZmZmIi8+PHJlY3QgeD0iMjM2IiB5PSIxMDQiIHdpZHRoPSI4IiBoZWlnaHQ9IjgiIGZpbGw9IiNlYWZmZmYiLz4KPC9zdmc+Cg==" alt="ドット絵のアクアガーデン"></div><p class="sub" id="area">アクアガーデン — 透きとおる水の浮島</p><button class="primary wide" onclick="explore()">コンパスを持って探索する (元気 -3)</button><button class="wide" onclick="changeArea()">エリアを変更する</button></section>
-<section class="panel"><div class="section">◆ トレーニングバトル</div><p class="sub">野生の小型メカと練習バトル！勝つと経験値とコインを獲得。</p><div class="creature" style="height:100px;display:flex;flex-direction:row;gap:24px"><img class="battle-art" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA0OCIgc2hhcGUtcmVuZGVyaW5nPSJjcmlzcEVkZ2VzIj48cmVjdCB4PSIyMCIgeT0iOCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI4IiBmaWxsPSIjNGE5ZGI1Ii8+PHJlY3QgeD0iMjQiIHk9IjQiIHdpZHRoPSIxNiIgaGVpZ2h0PSI4IiBmaWxsPSIjZGZmZmZmIi8+PHJlY3QgeD0iMjQiIHk9IjE2IiB3aWR0aD0iNiIgaGVpZ2h0PSI2IiBmaWxsPSIjMTQ3YjliIi8+PHJlY3QgeD0iMzYiIHk9IjE2IiB3aWR0aD0iNiIgaGVpZ2h0PSI2IiBmaWxsPSIjMTQ3YjliIi8+PHJlY3QgeD0iMjgiIHk9IjI4IiB3aWR0aD0iOCIgaGVpZ2h0PSI0IiBmaWxsPSIjZmZmIi8+PHJlY3QgeD0iMTIiIHk9IjE2IiB3aWR0aD0iOCIgaGVpZ2h0PSIxNiIgZmlsbD0iIzdiZDhkNCIvPjxyZWN0IHg9IjQ0IiB5PSIxNiIgd2lkdGg9IjgiIGhlaWdodD0iMTYiIGZpbGw9IiM3YmQ4ZDQiLz48cmVjdCB4PSIyNCIgeT0iMzYiIHdpZHRoPSI2IiBoZWlnaHQ9IjgiIGZpbGw9IiM0YTlkYjUiLz48cmVjdCB4PSIzNCIgeT0iMzYiIHdpZHRoPSI2IiBoZWlnaHQ9IjgiIGZpbGw9IiM0YTlkYjUiLz48L3N2Zz4K" alt="野生のメカ"><span style="font-weight:900;color:#4b9db2">VS</span><img class="battle-art" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgc2hhcGUtcmVuZGVyaW5nPSJjcmlzcEVkZ2VzIj4KPHJlY3QgeD0iMjgiIHk9IjQiIHdpZHRoPSI4IiBoZWlnaHQ9IjgiIGZpbGw9IiM1YWFlYzQiLz48cmVjdCB4PSIyNCIgeT0iMTAiIHdpZHRoPSIxNiIgaGVpZ2h0PSI2IiBmaWxsPSIjZWFmZmZmIi8+PHJlY3QgeD0iMTIiIHk9IjE4IiB3aWR0aD0iNDAiIGhlaWdodD0iMzAiIGZpbGw9IiM0YTlkYjUiLz48cmVjdCB4PSIxNiIgeT0iMTQiIHdpZHRoPSIzMiIgaGVpZ2h0PSIzNCIgZmlsbD0iI2RmZmNmZiIvPjxyZWN0IHg9IjIwIiB5PSIyMCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjIwIiBmaWxsPSIjYTllZGYwIi8+PHJlY3QgeD0iMjIiIHk9IjI0IiB3aWR0aD0iNiIgaGVpZ2h0PSI2IiBmaWxsPSIjMTQ3YjliIi8+PHJlY3QgeD0iMzYiIHk9IjI0IiB3aWR0aD0iNiIgaGVpZ2h0PSI2IiBmaWxsPSIjMTQ3YjliIi8+PHJlY3QgeD0iMjgiIHk9IjM0IiB3aWR0aD0iOCIgaGVpZ2h0PSIzIiBmaWxsPSIjZmZmZmZmIi8+PHJlY3QgeD0iNiIgeT0iMjQiIHdpZHRoPSI4IiBoZWlnaHQ9IjE2IiBmaWxsPSIjNWJjN2QyIi8+PHJlY3QgeD0iNTAiIHk9IjI0IiB3aWR0aD0iOCIgaGVpZ2h0PSIxNiIgZmlsbD0iIzViYzdkMiIvPjxyZWN0IHg9IjE4IiB5PSI0OCIgd2lkdGg9IjEwIiBoZWlnaHQ9IjgiIGZpbGw9IiM0YTlkYjUiLz48cmVjdCB4PSIzNiIgeT0iNDgiIHdpZHRoPSIxMCIgaGVpZ2h0PSI4IiBmaWxsPSIjNGE5ZGI1Ii8+PHJlY3QgeD0iMjQiIHk9IjE2IiB3aWR0aD0iNCIgaGVpZ2h0PSI0IiBmaWxsPSIjZmZmZmZmIi8+PHJlY3QgeD0iMzYiIHk9IjE2IiB3aWR0aD0iNCIgaGVpZ2h0PSI0IiBmaWxsPSIjZmZmZmZmIi8+PHJlY3QgeD0iNCIgeT0iMTIiIHdpZHRoPSI0IiBoZWlnaHQ9IjQiIGZpbGw9IiNmZmZmZmYiLz48cmVjdCB4PSI1NiIgeT0iOCIgd2lkdGg9IjQiIGhlaWdodD0iNCIgZmlsbD0iI2ZmZmZmZiIvPgo8L3N2Zz4K" alt="ルミナ"></div><button class="primary wide" onclick="battle()">バトル開始 (元気 -2)</button></section>
+<section class="panel"><div class="section">◇ フィールド探索</div><div class="creature" style="height:112px"><img class="pixel-scene" src="assets/field.svg" alt="ドット絵のアクアガーデン"></div><p class="sub" id="area">アクアガーデン — 透きとおる水の浮島</p><div class="section" style="font-size:12px;margin-top:12px">冒険エリアを選ぶ</div><div class="area-list" id="areaList"></div><button class="primary wide" onclick="explore()">コンパスを持って探索する (元気 -3)</button></section>
+<section class="panel"><div class="section">▣ メカニカ図鑑 <span class="tiny" id="dexCount"></span></div><p class="sub">全100種類！ エリアごとに違うメカたちを探して図鑑を完成させよう。</p><div class="dex-grid" id="dexGrid"></div></section>
+<section class="panel"><div class="section">◆ トレーニングバトル</div><p class="sub">野生の小型メカと練習バトル！勝つと経験値とコインを獲得。</p><div class="creature" style="height:100px;display:flex;flex-direction:row;gap:24px"><img class="battle-art" src="assets/enemy.svg" alt="野生のメカ"><span style="font-weight:900;color:#4b9db2">VS</span><img class="battle-art" id="battlePet" src="assets/pet-bot.svg" alt="仲間"></div><button class="primary wide" onclick="battle()">バトル開始 (元気 -2)</button></section>
 <section class="panel"><div class="section">▣ メッセージログ</div><div class="log" id="log">新しい仲間が目を覚ました！</div><p class="tiny" id="day">DAY 1 · データはこの端末に保存されます</p><button class="wide" onclick="resetGame()">最初からやり直す</button></section>
 <footer>STAR-DUST MECHANICA · Your little aqua companion</footer>
 </main>
 <script>
-const defaults={name:'ルミナ',level:1,exp:0,hp:30,energy:10,love:20,coins:20,materials:0,day:1,area:0};let s={...defaults,...JSON.parse(localStorage.getItem('hoshikuzu-save')||'{}')};const areas=[['アクアガーデン','透きとおる水の浮島'],['クリスタル遺跡','青く輝く古代機械の遺跡'],['スカイラグーン','雲の上に広がる空中庭園']];
-function save(msg){if(msg)document.getElementById('log').textContent=msg;localStorage.setItem('hoshikuzu-save',JSON.stringify(s));render()}
-function render(){let max=30+(s.level-1)*5;document.getElementById('petname').textContent=s.name;document.getElementById('nameInput').value=s.name;document.getElementById('species').textContent=`機械生命体・水属性　/　Lv.${s.level}`;document.getElementById('hpText').textContent=`${s.hp} / ${max}`;document.getElementById('hpBar').style.width=(s.hp/max*100)+'%';document.getElementById('expText').textContent=`${s.exp} / 10`;document.getElementById('expBar').style.width=(s.exp*10)+'%';document.getElementById('energy').textContent=s.energy+' / 10';document.getElementById('love').textContent=s.love;document.getElementById('coins').textContent=s.coins+' ◇';document.getElementById('materials').textContent=s.materials+' 個';document.getElementById('day').textContent=`DAY ${s.day} · データはこの端末に保存されます`;document.getElementById('area').textContent=areas[s.area][0]+' — '+areas[s.area][1];document.getElementById('pet').src=s.level>=5?'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgc2hhcGUtcmVuZGVyaW5nPSJjcmlzcEVkZ2VzIj4KPHJlY3QgeD0iOCIgeT0iOCIgd2lkdGg9IjE2IiBoZWlnaHQ9IjE4IiBmaWxsPSIjNGE5ZGI1Ii8+PHJlY3QgeD0iNDAiIHk9IjgiIHdpZHRoPSIxNiIgaGVpZ2h0PSIxOCIgZmlsbD0iIzRhOWRiNSIvPjxyZWN0IHg9IjEyIiB5PSIxNCIgd2lkdGg9IjQwIiBoZWlnaHQ9IjM0IiBmaWxsPSIjZWFmZmZmIi8+PHJlY3QgeD0iMTgiIHk9IjIwIiB3aWR0aD0iMjgiIGhlaWdodD0iMjIiIGZpbGw9IiNhOWVkZjAiLz48cmVjdCB4PSIyMCIgeT0iMjYiIHdpZHRoPSI2IiBoZWlnaHQ9IjYiIGZpbGw9IiMxNDdiOWIiLz48cmVjdCB4PSIzOCIgeT0iMjYiIHdpZHRoPSI2IiBoZWlnaHQ9IjYiIGZpbGw9IiMxNDdiOWIiLz48cmVjdCB4PSIyOCIgeT0iMzQiIHdpZHRoPSI4IiBoZWlnaHQ9IjQiIGZpbGw9IiNmZmZmZmYiLz48cmVjdCB4PSI0IiB5PSIzOCIgd2lkdGg9IjgiIGhlaWdodD0iMTIiIGZpbGw9IiM1NWJmZDAiLz48cmVjdCB4PSI1MiIgeT0iMzgiIHdpZHRoPSI4IiBoZWlnaHQ9IjEyIiBmaWxsPSIjNTViZmQwIi8+PHJlY3QgeD0iMTgiIHk9IjQ4IiB3aWR0aD0iMTAiIGhlaWdodD0iOCIgZmlsbD0iIzRhOWRiNSIvPjxyZWN0IHg9IjM2IiB5PSI0OCIgd2lkdGg9IjEwIiBoZWlnaHQ9IjgiIGZpbGw9IiM0YTlkYjUiLz48cmVjdCB4PSIyNCIgeT0iNCIgd2lkdGg9IjE2IiBoZWlnaHQ9IjYiIGZpbGw9IiM3ZGUxZDQiLz48cmVjdCB4PSIyOCIgeT0iMTAiIHdpZHRoPSI4IiBoZWlnaHQ9IjQiIGZpbGw9IiNmZmZmZmYiLz48cmVjdCB4PSIyOCIgeT0iNDIiIHdpZHRoPSI4IiBoZWlnaHQ9IjQiIGZpbGw9IiM1YWFlYzQiLz4KPC9zdmc+Cg==':s.level>=3?'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgc2hhcGUtcmVuZGVyaW5nPSJjcmlzcEVkZ2VzIj4KPHJlY3QgeD0iMTAiIHk9IjgiIHdpZHRoPSIxMiIgaGVpZ2h0PSIxNiIgZmlsbD0iIzRhOWRiNSIvPjxyZWN0IHg9IjQyIiB5PSI4IiB3aWR0aD0iMTIiIGhlaWdodD0iMTYiIGZpbGw9IiM0YTlkYjUiLz48cmVjdCB4PSIxNCIgeT0iMTQiIHdpZHRoPSIzNiIgaGVpZ2h0PSIzNCIgZmlsbD0iI2VhZmZmZiIvPjxyZWN0IHg9IjE4IiB5PSIxOCIgd2lkdGg9IjI4IiBoZWlnaHQ9IjI2IiBmaWxsPSIjYTllZGYwIi8+PHJlY3QgeD0iMjAiIHk9IjI2IiB3aWR0aD0iNiIgaGVpZ2h0PSI2IiBmaWxsPSIjMTQ3YjliIi8+PHJlY3QgeD0iMzgiIHk9IjI2IiB3aWR0aD0iNiIgaGVpZ2h0PSI2IiBmaWxsPSIjMTQ3YjliIi8+PHJlY3QgeD0iMjgiIHk9IjM0IiB3aWR0aD0iOCIgaGVpZ2h0PSI0IiBmaWxsPSIjZmZmZmZmIi8+PHJlY3QgeD0iOCIgeT0iMzIiIHdpZHRoPSI2IiBoZWlnaHQ9IjE0IiBmaWxsPSIjNGE5ZGI1Ii8+PHJlY3QgeD0iNTAiIHk9IjMyIiB3aWR0aD0iNiIgaGVpZ2h0PSIxNCIgZmlsbD0iIzRhOWRiNSIvPjxyZWN0IHg9IjE4IiB5PSI0OCIgd2lkdGg9IjEwIiBoZWlnaHQ9IjgiIGZpbGw9IiM0YTlkYjUiLz48cmVjdCB4PSIzNiIgeT0iNDgiIHdpZHRoPSIxMCIgaGVpZ2h0PSI4IiBmaWxsPSIjNGE5ZGI1Ii8+PHJlY3QgeD0iMjYiIHk9IjQiIHdpZHRoPSIxMiIgaGVpZ2h0PSI2IiBmaWxsPSIjNzdkOGQ4Ii8+PHJlY3QgeD0iMjgiIHk9IjEwIiB3aWR0aD0iOCIgaGVpZ2h0PSI0IiBmaWxsPSIjZmZmZmZmIi8+Cjwvc3ZnPgo=':'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgc2hhcGUtcmVuZGVyaW5nPSJjcmlzcEVkZ2VzIj4KPHJlY3QgeD0iMjgiIHk9IjQiIHdpZHRoPSI4IiBoZWlnaHQ9IjgiIGZpbGw9IiM1YWFlYzQiLz48cmVjdCB4PSIyNCIgeT0iMTAiIHdpZHRoPSIxNiIgaGVpZ2h0PSI2IiBmaWxsPSIjZWFmZmZmIi8+PHJlY3QgeD0iMTIiIHk9IjE4IiB3aWR0aD0iNDAiIGhlaWdodD0iMzAiIGZpbGw9IiM0YTlkYjUiLz48cmVjdCB4PSIxNiIgeT0iMTQiIHdpZHRoPSIzMiIgaGVpZ2h0PSIzNCIgZmlsbD0iI2RmZmNmZiIvPjxyZWN0IHg9IjIwIiB5PSIyMCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjIwIiBmaWxsPSIjYTllZGYwIi8+PHJlY3QgeD0iMjIiIHk9IjI0IiB3aWR0aD0iNiIgaGVpZ2h0PSI2IiBmaWxsPSIjMTQ3YjliIi8+PHJlY3QgeD0iMzYiIHk9IjI0IiB3aWR0aD0iNiIgaGVpZ2h0PSI2IiBmaWxsPSIjMTQ3YjliIi8+PHJlY3QgeD0iMjgiIHk9IjM0IiB3aWR0aD0iOCIgaGVpZ2h0PSIzIiBmaWxsPSIjZmZmZmZmIi8+PHJlY3QgeD0iNiIgeT0iMjQiIHdpZHRoPSI4IiBoZWlnaHQ9IjE2IiBmaWxsPSIjNWJjN2QyIi8+PHJlY3QgeD0iNTAiIHk9IjI0IiB3aWR0aD0iOCIgaGVpZ2h0PSIxNiIgZmlsbD0iIzViYzdkMiIvPjxyZWN0IHg9IjE4IiB5PSI0OCIgd2lkdGg9IjEwIiBoZWlnaHQ9IjgiIGZpbGw9IiM0YTlkYjUiLz48cmVjdCB4PSIzNiIgeT0iNDgiIHdpZHRoPSIxMCIgaGVpZ2h0PSI4IiBmaWxsPSIjNGE5ZGI1Ii8+PHJlY3QgeD0iMjQiIHk9IjE2IiB3aWR0aD0iNCIgaGVpZ2h0PSI0IiBmaWxsPSIjZmZmZmZmIi8+PHJlY3QgeD0iMzYiIHk9IjE2IiB3aWR0aD0iNCIgaGVpZ2h0PSI0IiBmaWxsPSIjZmZmZmZmIi8+PHJlY3QgeD0iNCIgeT0iMTIiIHdpZHRoPSI0IiBoZWlnaHQ9IjQiIGZpbGw9IiNmZmZmZmYiLz48cmVjdCB4PSI1NiIgeT0iOCIgd2lkdGg9IjQiIGhlaWdodD0iNCIgZmlsbD0iI2ZmZmZmZiIvPgo8L3N2Zz4K'}
-document.getElementById('nameInput').addEventListener('change',e=>{s.name=e.target.value.trim()||'ルミナ';save('名前を変更したよ！')});function gain(n){s.exp+=n;if(s.exp>=10){s.exp-=10;s.level++;s.hp=Math.min(30+(s.level-1)*5,s.hp+10);document.getElementById('log').textContent='レベルアップ！ '+s.name+'の姿が少し変化した！'} }
-function train(){if(s.energy<2)return save('元気が足りないよ。少し休もう！');s.energy-=2;gain(3);s.hp=Math.min(30+(s.level-1)*5,s.hp+1);save('トレーニング成功！ 経験値を獲得！')}
+const defaults={name:'ルミナ',level:1,exp:0,hp:30,energy:10,love:20,coins:20,materials:0,day:1,area:0,discovered:['aqua']};
+let saved={};try{saved=JSON.parse(localStorage.getItem('hoshikuzu-save')||'{}')||{}}catch(e){}
+let s={...defaults,...saved};if(!Array.isArray(s.discovered))s.discovered=['aqua'];
+const areas=[
+ ['アクアガーデン','透きとおる水の浮島',1],
+ ['クリスタル遺跡','青く輝く古代機械の遺跡',3],
+ ['スカイラグーン','雲の上に広がる空中庭園',5],
+ ['ネオンコーラル','光る珊瑚が眠る海底都市',7],
+ ['スターライト工廠','星のエネルギーを作る巨大工廠',9]
+];
+const monsters=[
+ {id:'aqua',name:'アクアビット',type:'水属性・小型メカ',img:'assets/pet-bot.svg',hint:'最初から一緒にいる相棒',area:0},
+ {id:'mimi',name:'ミミィギア',type:'森属性・うさぎメカ',img:'assets/pet-cat.svg',hint:'アクアガーデンで発見',area:0},
+ {id:'flaro',name:'フラロット',type:'炎属性・小型メカ',img:'assets/enemy.svg',hint:'アクアガーデンで発見',area:0},
+ {id:'pico',name:'ピコモス',type:'草属性・ちびモス',img:'assets/m-pico.svg',hint:'アクアガーデンで発見',area:0},
+ {id:'bubbly',name:'バブリィ',type:'泡属性・ぷかぷかメカ',img:'assets/m-bubbly.svg',hint:'アクアガーデンで発見',area:0},
+ {id:'crysta',name:'クリスタ',type:'結晶属性・クリスタルうさぎ',img:'assets/m-crysta.svg',hint:'クリスタル遺跡で発見',area:1},
+ {id:'gearl',name:'ギアルン',type:'鋼属性・歯車タートル',img:'assets/m-gearl.svg',hint:'クリスタル遺跡で発見',area:1},
+ {id:'mothra',name:'ルミモス',type:'光属性・発光モス',img:'assets/m-mothra.svg',hint:'クリスタル遺跡で発見',area:1},
+ {id:'golem',name:'ミニゴーレム',type:'岩属性・石ころメカ',img:'assets/m-golem.svg',hint:'クリスタル遺跡で発見',area:1},
+ {id:'cloudy',name:'クラウディ',type:'雲属性・雲うさぎ',img:'assets/m-cloudy.svg',hint:'スカイラグーンで発見',area:2},
+ {id:'pega',name:'ペガビット',type:'風属性・ペガサスメカ',img:'assets/m-pega.svg',hint:'スカイラグーンで発見',area:2},
+ {id:'whaley',name:'ホエルン',type:'空属性・空飛ぶクジラ',img:'assets/m-whaley.svg',hint:'スカイラグーンで発見',area:2},
+ {id:'tori',name:'トリリ',type:'風属性・小鳥メカ',img:'assets/m-tori.svg',hint:'スカイラグーンで発見',area:2},
+ {id:'coral',name:'コーラルン',type:'海属性・珊瑚メカ',img:'assets/m-coral.svg',hint:'ネオンコーラルで発見',area:3},
+ {id:'jelly',name:'ジェリフィ',type:'水属性・くらげメカ',img:'assets/m-jelly.svg',hint:'ネオンコーラルで発見',area:3},
+ {id:'shell',name:'シェルピ',type:'貝属性・シェルメカ',img:'assets/m-shell.svg',hint:'ネオンコーラルで発見',area:3},
+ {id:'ray',name:'レイミィ',type:'光属性・マンタメカ',img:'assets/m-ray.svg',hint:'ネオンコーラルで発見',area:3},
+ {id:'nova',name:'ノヴァビット',type:'星属性・工廠メカ',img:'assets/m-nova.svg',hint:'スターライト工廠で発見',area:4},
+ {id:'photon',name:'フォトン',type:'光属性・フォトンドラゴン',img:'assets/m-photon.svg',hint:'スターライト工廠で発見',area:4},
+ {id:'drake',name:'ドレイクル',type:'雷属性・ドラゴンメカ',img:'assets/m-drake.svg',hint:'スターライト工廠で発見',area:4},
+ {id:'cosmo',name:'コスモン',type:'宇宙属性・宇宙ねこメカ',img:'assets/m-cosmo.svg',hint:'スターライト工廠で発見',area:4},
+ {id:'mizuho',name:'ミズホロ',type:'水属性・しずくフェアリー',img:'assets/m-mizuho.svg',hint:'アクアガーデンで発見',area:0},
+ {id:'komori',name:'コモリィ',type:'森属性・こもれびコウモリ',img:'assets/m-komori.svg',hint:'アクアガーデンで発見',area:0},
+ {id:'puni',name:'プニット',type:'泡属性・ぷにスライム',img:'assets/m-puni.svg',hint:'アクアガーデンで発見',area:0},
+ {id:'hanabi',name:'ハナビット',type:'花属性・フラワーロボ',img:'assets/m-hanabi.svg',hint:'アクアガーデンで発見',area:0},
+ {id:'kappa',name:'カッパギア',type:'水属性・かっぱメカ',img:'assets/m-kappa.svg',hint:'アクアガーデンで発見',area:0},
+ {id:'frost',name:'フロスティ',type:'氷属性・こおりペンギン',img:'assets/m-frost.svg',hint:'クリスタル遺跡で発見',area:1},
+ {id:'amethyst',name:'アメジストン',type:'結晶属性・紫水晶ゴーレム',img:'assets/m-amethyst.svg',hint:'クリスタル遺跡で発見',area:1},
+ {id:'tama',name:'タマギア',type:'鋼属性・まるタマゴメカ',img:'assets/m-tama.svg',hint:'クリスタル遺跡で発見',area:1},
+ {id:'mogu',name:'モグラン',type:'土属性・もぐらドリル',img:'assets/m-mogu.svg',hint:'クリスタル遺跡で発見',area:1},
+ {id:'kagami',name:'カガミィ',type:'光属性・ミラーフクロウ',img:'assets/m-kagami.svg',hint:'クリスタル遺跡で発見',area:1},
+ {id:'rubi',name:'ルビーノ',type:'炎属性・ルビーリザード',img:'assets/m-rubi.svg',hint:'クリスタル遺跡で発見',area:1},
+ {id:'sora',name:'ソラピヨ',type:'風属性・そらひよこ',img:'assets/m-sora.svg',hint:'スカイラグーンで発見',area:2},
+ {id:'tsubasa',name:'ツバサン',type:'風属性・双翼バード',img:'assets/m-tsubasa.svg',hint:'スカイラグーンで発見',area:2},
+ {id:'kumo',name:'クモネ',type:'雲属性・わたぐも羊',img:'assets/m-kumo.svg',hint:'スカイラグーンで発見',area:2},
+ {id:'fuwari',name:'フワリス',type:'空属性・浮遊リス',img:'assets/m-fuwari.svg',hint:'スカイラグーンで発見',area:2},
+ {id:'raijin',name:'ライジン',type:'雷属性・いなずま獅子',img:'assets/m-raijin.svg',hint:'スカイラグーンで発見',area:2},
+ {id:'hoshipon',name:'ホシポン',type:'星属性・流星タヌキ',img:'assets/m-hoshipon.svg',hint:'スカイラグーンで発見',area:2},
+ {id:'sango',name:'サンゴロ',type:'海属性・さんごカニ',img:'assets/m-sango.svg',hint:'ネオンコーラルで発見',area:3},
+ {id:'shizuku',name:'シズクル',type:'水属性・しずくイルカ',img:'assets/m-shizuku.svg',hint:'ネオンコーラルで発見',area:3},
+ {id:'ika',name:'イカリィ',type:'深海属性・イカメカ',img:'assets/m-ika.svg',hint:'ネオンコーラルで発見',area:3},
+ {id:'tako',name:'タコピ',type:'深海属性・タコメカ',img:'assets/m-tako.svg',hint:'ネオンコーラルで発見',area:3},
+ {id:'manbo',name:'マンボット',type:'海属性・マンボウメカ',img:'assets/m-manbo.svg',hint:'ネオンコーラルで発見',area:3},
+ {id:'kurage',name:'ルミクラゲ',type:'光属性・星空クラゲ',img:'assets/m-kurage.svg',hint:'ネオンコーラルで発見',area:3},
+ {id:'dark',name:'ヨルノア',type:'闇属性・よるねこ',img:'assets/m-dark.svg',hint:'スターライト工廠で発見',area:4},
+ {id:'meteor',name:'メテオル',type:'宇宙属性・隕石ドラゴン',img:'assets/m-meteor.svg',hint:'スターライト工廠で発見',area:4},
+ {id:'ring',name:'リングル',type:'星属性・土星リングメカ',img:'assets/m-ring.svg',hint:'スターライト工廠で発見',area:4},
+ {id:'mechafox',name:'ギアフォク',type:'鋼属性・歯車キツネ',img:'assets/m-mechafox.svg',hint:'スターライト工廠で発見',area:4},
+ {id:'neon',name:'ネオンビー',type:'雷属性・ネオンハチ',img:'assets/m-neon.svg',hint:'スターライト工廠で発見',area:4},
+ {id:'moon',name:'ムーンバニー',type:'月属性・月うさぎ',img:'assets/m-moon.svg',hint:'スターライト工廠で発見',area:4},
+ {id:'dewcat',name:'デュウニャ',type:'水属性・しずくねこ',img:'assets/m-dewcat.svg',hint:'アクアガーデンで発見',area:0},
+ {id:'leafbit',name:'リーフビット',type:'草属性・若葉ロボ',img:'assets/m-leafbit.svg',hint:'アクアガーデンで発見',area:0},
+ {id:'mushroom',name:'キノコロ',type:'菌糸属性・きのこメカ',img:'assets/m-mushroom.svg',hint:'アクアガーデンで発見',area:0},
+ {id:'flamepup',name:'フレイムパプ',type:'炎属性・火の子犬',img:'assets/m-flamepup.svg',hint:'アクアガーデンで発見',area:0},
+ {id:'rainbow',name:'レインボン',type:'虹属性・七色スライム',img:'assets/m-rainbow.svg',hint:'アクアガーデンで発見',area:0},
+ {id:'seedbot',name:'タネボット',type:'芽属性・たねロボ',img:'assets/m-seedbot.svg',hint:'アクアガーデンで発見',area:0},
+ {id:'frogbot',name:'ケロギア',type:'水属性・カエルメカ',img:'assets/m-frogbot.svg',hint:'アクアガーデンで発見',area:0},
+ {id:'snail',name:'カタツムギア',type:'殻属性・かたつむり',img:'assets/m-snail.svg',hint:'アクアガーデンで発見',area:0},
+ {id:'clover',name:'クローバ',type:'幸運属性・四つ葉フェアリー',img:'assets/m-clover.svg',hint:'アクアガーデンで発見',area:0},
+ {id:'berry',name:'ベリモン',type:'果実属性・ベリーモンスター',img:'assets/m-berry.svg',hint:'アクアガーデンで発見',area:0},
+ {id:'icefox',name:'アイスフォク',type:'氷属性・氷キツネ',img:'assets/m-icefox.svg',hint:'クリスタル遺跡で発見',area:1},
+ {id:'quartz',name:'クォルツ',type:'結晶属性・水晶トカゲ',img:'assets/m-quartz.svg',hint:'クリスタル遺跡で発見',area:1},
+ {id:'gearowl',name:'ギアオウル',type:'鋼属性・歯車フクロウ',img:'assets/m-gearowl.svg',hint:'クリスタル遺跡で発見',area:1},
+ {id:'rubybee',name:'ルビービー',type:'宝石属性・ルビー蜂',img:'assets/m-rubybee.svg',hint:'クリスタル遺跡で発見',area:1},
+ {id:'stonepup',name:'ストーンパプ',type:'岩属性・石犬',img:'assets/m-stonepup.svg',hint:'クリスタル遺跡で発見',area:1},
+ {id:'snowmimi',name:'スノミミ',type:'雪属性・雪うさぎ',img:'assets/m-snowmimi.svg',hint:'クリスタル遺跡で発見',area:1},
+ {id:'magnet',name:'マグネッタ',type:'磁力属性・磁石メカ',img:'assets/m-magnet.svg',hint:'クリスタル遺跡で発見',area:1},
+ {id:'crystalbug',name:'クリスタルムシ',type:'結晶属性・鉱石虫',img:'assets/m-crystalbug.svg',hint:'クリスタル遺跡で発見',area:1},
+ {id:'tinydrill',name:'チビドリル',type:'鋼属性・ドリルモグラ',img:'assets/m-tinydrill.svg',hint:'クリスタル遺跡で発見',area:1},
+ {id:'prism',name:'プリズミィ',type:'光属性・プリズム精霊',img:'assets/m-prism.svg',hint:'クリスタル遺跡で発見',area:1},
+ {id:'windpuff',name:'ウィンプ',type:'風属性・風船ハムスター',img:'assets/m-windpuff.svg',hint:'スカイラグーンで発見',area:2},
+ {id:'clouddeer',name:'クモシカ',type:'雲属性・雲ジカ',img:'assets/m-clouddeer.svg',hint:'スカイラグーンで発見',area:2},
+ {id:'starbird',name:'スターバード',type:'星属性・流星鳥',img:'assets/m-starbird.svg',hint:'スカイラグーンで発見',area:2},
+ {id:'thunderkit',name:'サンダーキット',type:'雷属性・雷こねこ',img:'assets/m-thunderkit.svg',hint:'スカイラグーンで発見',area:2},
+ {id:'skywhale',name:'ソラホエル',type:'空属性・小さな空クジラ',img:'assets/m-skywhale.svg',hint:'スカイラグーンで発見',area:2},
+ {id:'wingbug',name:'ハネムシ',type:'風属性・羽虫メカ',img:'assets/m-wingbug.svg',hint:'スカイラグーンで発見',area:2},
+ {id:'raincloud',name:'アメモコ',type:'雨属性・雨雲ひつじ',img:'assets/m-raincloud.svg',hint:'スカイラグーンで発見',area:2},
+ {id:'sunparrot',name:'サンパロ',type:'太陽属性・ひまわりインコ',img:'assets/m-sunparrot.svg',hint:'スカイラグーンで発見',area:2},
+ {id:'glider',name:'グライモ',type:'飛行属性・グライダーモモンガ',img:'assets/m-glider.svg',hint:'スカイラグーンで発見',area:2},
+ {id:'aurora',name:'オーロリア',type:'光属性・オーロラ精霊',img:'assets/m-aurora.svg',hint:'スカイラグーンで発見',area:2},
+ {id:'deepseal',name:'ディープル',type:'深海属性・アザラシメカ',img:'assets/m-deepseal.svg',hint:'ネオンコーラルで発見',area:3},
+ {id:'octobit',name:'オクトビット',type:'深海属性・タコ型ロボ',img:'assets/m-octobit.svg',hint:'ネオンコーラルで発見',area:3},
+ {id:'pearlfin',name:'パールフィン',type:'真珠属性・魚メカ',img:'assets/m-pearlfin.svg',hint:'ネオンコーラルで発見',area:3},
+ {id:'coralcat',name:'コーラキャット',type:'珊瑚属性・海ねこ',img:'assets/m-coralcat.svg',hint:'ネオンコーラルで発見',area:3},
+ {id:'bubblecrab',name:'バブルクラブ',type:'泡属性・泡カニ',img:'assets/m-bubblecrab.svg',hint:'ネオンコーラルで発見',area:3},
+ {id:'seahorse',name:'シーホース',type:'海属性・タツノオトシゴ',img:'assets/m-seahorse.svg',hint:'ネオンコーラルで発見',area:3},
+ {id:'starfish',name:'スタフィン',type:'星属性・ヒトデメカ',img:'assets/m-starfish.svg',hint:'ネオンコーラルで発見',area:3},
+ {id:'angler',name:'チョウチンギア',type:'深海属性・ランプ魚',img:'assets/m-angler.svg',hint:'ネオンコーラルで発見',area:3},
+ {id:'squidlet',name:'スクイディ',type:'深海属性・こいか',img:'assets/m-squidlet.svg',hint:'ネオンコーラルで発見',area:3},
+ {id:'whirlpool',name:'ウズマル',type:'渦属性・うずまきイルカ',img:'assets/m-whirlpool.svg',hint:'ネオンコーラルで発見',area:3},
+ {id:'darkdragon',name:'ノクスドラ',type:'闇属性・ナイトドラゴン',img:'assets/m-darkdragon.svg',hint:'スターライト工廠で発見',area:4},
+ {id:'cometcat',name:'コメットニャ',type:'宇宙属性・彗星ねこ',img:'assets/m-cometcat.svg',hint:'スターライト工廠で発見',area:4},
+ {id:'saturnbot',name:'サタルン',type:'惑星属性・リングロボ',img:'assets/m-saturnbot.svg',hint:'スターライト工廠で発見',area:4},
+ {id:'stardust',name:'スターダストン',type:'星屑属性・星屑ゴーレム',img:'assets/m-stardust.svg',hint:'スターライト工廠で発見',area:4},
+ {id:'moonmoth',name:'ムーンモス',type:'月属性・月蛾',img:'assets/m-moonmoth.svg',hint:'スターライト工廠で発見',area:4},
+ {id:'galaxyfox',name:'ギャラクフォク',type:'銀河属性・銀河キツネ',img:'assets/m-galaxyfox.svg',hint:'スターライト工廠で発見',area:4},
+ {id:'cosmobit',name:'コスモビット',type:'宇宙属性・小型UFO',img:'assets/m-cosmobit.svg',hint:'スターライト工廠で発見',area:4},
+ {id:'nebula',name:'ネビュラ',type:'星雲属性・星雲スライム',img:'assets/m-nebula.svg',hint:'スターライト工廠で発見',area:4},
+ {id:'meteorowl',name:'メテオオウル',type:'流星属性・流星フクロウ',img:'assets/m-meteorowl.svg',hint:'スターライト工廠で発見',area:4},
+ {id:'eclipse',name:'エクリプス',type:'日食属性・光と闇のメカ',img:'assets/m-eclipse.svg',hint:'スターライト工廠で発見',area:4},
+];
+function stage(){return s.level>=5?'STAR / Lv.5+':s.level>=3?'MIDDLE / Lv.3+':'BABY / Lv.1'}
+function petImage(){return s.level>=5?'assets/pet-fox.svg':s.level>=3?'assets/pet-cat.svg':'assets/pet-bot.svg'}
+function save(msg){if(msg)document.getElementById('log').textContent=msg;try{localStorage.setItem('hoshikuzu-save',JSON.stringify(s))}catch(e){}render()}
+function render(){
+ let max=30+(s.level-1)*5;
+ document.getElementById('petname').textContent=s.name;document.getElementById('nameInput').value=s.name;
+ document.getElementById('species').textContent=`機械生命体・水属性　/　Lv.${s.level}`;
+ document.getElementById('hpText').textContent=`${s.hp} / ${max}`;document.getElementById('hpBar').style.width=(s.hp/max*100)+'%';
+ document.getElementById('expText').textContent=`${s.exp} / 10`;document.getElementById('expBar').style.width=(s.exp*10)+'%';
+ document.getElementById('energy').textContent=s.energy+' / 10';document.getElementById('love').textContent=s.love;document.getElementById('coins').textContent=s.coins+' ◇';document.getElementById('materials').textContent=s.materials+' 個';
+ document.getElementById('day').textContent=`DAY ${s.day} · データはこの端末に保存されます`;
+ document.getElementById('area').textContent=areas[s.area][0]+' — '+areas[s.area][1];
+ document.getElementById('pet').src=petImage();document.getElementById('battlePet').src=petImage();document.getElementById('evoTag').textContent=stage();
+ document.getElementById('areaList').innerHTML=areas.map((a,i)=>`<button class="area-btn ${s.area===i?'selected':''}" ${s.level<a[2]?'disabled':''} onclick="selectArea(${i})">${s.level<a[2]?'🔒 ':s.area===i?'◆ ':''}${a[0]}<br><small>Lv.${a[2]}〜</small></button>`).join('');
+ document.getElementById('dexGrid').innerHTML=monsters.map(m=>{let found=s.discovered.includes(m.id);return `<div class="dex-card ${found?'':'locked'}"><img class="dex-sprite" src="${found?m.img:'data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 32 32\'%3E%3Ctext x=\'5\' y=\'25\' font-size=\'25\' fill=\'%23729aa5\'%3E%3F%3C/text%3E%3C/svg%3E'}"><b>${found?m.name:'？？？？'}</b><small>${found?m.type:m.hint}</small></div>`}).join('');
+ document.getElementById('dexCount').textContent=`${s.discovered.length} / ${monsters.length} 発見`;
+}
+function addDiscovery(id){if(!s.discovered.includes(id)){s.discovered.push(id);let m=monsters.find(x=>x.id===id);return m?m.name+'を図鑑に登録！':''}return ''}
+function evolveIfNeeded(oldLevel){if(oldLevel<3&&s.level>=3){document.getElementById('petStage').classList.remove('evolving');void document.getElementById('petStage').offsetWidth;document.getElementById('petStage').classList.add('evolving');setTimeout(()=>document.getElementById('petStage').classList.remove('evolving'),1400);return '進化！ ルミナはネコミミ型メカに進化した！'}if(oldLevel<5&&s.level>=5){document.getElementById('petStage').classList.remove('evolving');void document.getElementById('petStage').offsetWidth;document.getElementById('petStage').classList.add('evolving');setTimeout(()=>document.getElementById('petStage').classList.remove('evolving'),1400);return '超進化！ ルミナはスターキツネ型メカに進化した！'}return ''}
+document.getElementById('nameInput').addEventListener('change',e=>{s.name=e.target.value.trim()||'ルミナ';save('名前を変更したよ！')});
+function gain(n){let old=s.level;s.exp+=n;while(s.exp>=10){s.exp-=10;s.level++;s.hp=Math.min(30+(s.level-1)*5,s.hp+10)}return evolveIfNeeded(old)|| (s.level>old?'レベルアップ！ '+s.name+'のレベルが上がった！':'')}
+function train(){if(s.energy<2)return save('元気が足りないよ。少し休もう！');s.energy-=2;let msg=gain(3);s.hp=Math.min(30+(s.level-1)*5,s.hp+1);save(msg||'トレーニング成功！ 経験値を3獲得！')}
 function play(){s.love+=3;s.energy=Math.max(0,s.energy-1);save(s.name+'と遊んだ！ なかよし度が上がった！')}
 function rest(){s.energy=Math.min(10,s.energy+4);s.hp=Math.min(30+(s.level-1)*5,s.hp+5);save('ゆっくり休んで元気になった！')}
 function snack(){if(s.coins<5)return save('コインが足りないよ！');s.coins-=5;s.hp=Math.min(30+(s.level-1)*5,s.hp+10);s.energy=Math.min(10,s.energy+2);save('エネルギーゼリーを食べた！')}
-function explore(){if(s.energy<3)return save('元気が足りないよ。休んでから出発しよう！');s.energy-=3;s.materials++;s.coins+=5;s.day++;gain(2);save('探索成功！ 素材1個と5コインを発見！')}
-function changeArea(){s.area=(s.area+1)%areas.length;save('新しいエリアを発見した！')}
-function battle(){if(s.energy<2)return save('元気が足りないよ。');s.energy-=2;let power=s.level*3+Math.floor(s.love/10);if(power>=5){s.coins+=8;gain(4);s.hp=Math.max(1,s.hp-2);save('勝利！ 経験値4・コイン8を獲得！')}else{s.hp=Math.max(1,s.hp-5);save('あと少し！ トレーニングして強くなろう。')}}
-function resetGame(){if(confirm('セーブデータを消して最初から始めますか？')){s={...defaults};save('新しい冒険が始まった！')}}
-if('serviceWorker'in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});render();
+function selectArea(i){if(s.level<areas[i][2])return save('このエリアはLv.'+areas[i][2]+'から行けるよ！');s.area=i;save(areas[i][0]+'に到着！ 新しい景色を楽しもう。')}
+function changeArea(){let next=(s.area+1)%areas.length;if(s.level<areas[next][2])return save('次のエリアはLv.'+areas[next][2]+'で解放されるよ！');selectArea(next)}
+function explore(){if(s.energy<3)return save('元気が足りないよ。休んでから出発しよう！');s.energy-=3;s.materials++;s.coins+=5;s.day++;let msg=gain(2);let pool=monsters.filter(m=>m.area===s.area&&!s.discovered.includes(m.id));let found='';if(pool.length&&Math.random()<.62){let pick=pool[Math.floor(Math.random()*pool.length)];found=addDiscovery(pick.id)+' 新しい仲間の気配を感じる！'}if(!msg)msg='探索成功！ 素材1個と5コインを発見！';save([msg,found].filter(Boolean).join(' '))}
+function battle(){if(s.energy<2)return save('元気が足りないよ。');s.energy-=2;let power=s.level*3+Math.floor(s.love/10);if(power>=5){s.coins+=8;let msg=gain(4);s.hp=Math.max(1,s.hp-2);let pool=monsters.filter(m=>m.area===s.area&&!s.discovered.includes(m.id));let enemy=pool.length?pool[Math.floor(Math.random()*pool.length)].id:monsters.filter(m=>m.area===s.area)[0].id;let found=addDiscovery(enemy);save([msg||'勝利！ 経験値4・コイン8を獲得！',found].filter(Boolean).join(' '))}else{s.hp=Math.max(1,s.hp-5);save('あと少し！ トレーニングして強くなろう。')}}
+function resetGame(){if(confirm('セーブデータを消して最初から始めますか？')){s={...defaults,discovered:['aqua']};save('新しい冒険が始まった！')}}
+if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});render();
 </script></body></html>
