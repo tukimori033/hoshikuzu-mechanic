@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#b9f2f2"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon.svg">
+<title>星屑メカニカ</title>
+<style>
+:root{color-scheme:light;--ink:#285568;--blue:#46bcd0;--mint:#9de5d9;--glass:rgba(255,255,255,.76)}*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,sans-serif;color:var(--ink);background:linear-gradient(160deg,#d8f8f5,#c5eaff 55%,#f0fcff);min-height:100vh}header{padding:calc(16px + env(safe-area-inset-top)) 18px 14px;text-align:center;background:#ffffff88;backdrop-filter:blur(12px);border-bottom:1px solid #fff}h1{margin:0;font-size:23px;letter-spacing:.08em}header p{margin:4px 0 0;font-size:11px;letter-spacing:.15em;color:#5792a4}.wrap{max-width:560px;margin:auto;padding:14px 14px calc(28px + env(safe-area-inset-bottom))}.panel{background:var(--glass);border:1px solid #fff;border-radius:22px;padding:16px;margin:12px 0;box-shadow:0 8px 25px #65b9c322;backdrop-filter:blur(10px)}.creature{height:190px;border-radius:18px;background:radial-gradient(circle at 50% 55%,#fff 0 12%,#c5fbf3 13% 28%,transparent 29%),linear-gradient(135deg,#b5eefa,#e4fff8);display:grid;place-items:center;position:relative;overflow:hidden}.creature:before,.creature:after{content:'✦';position:absolute;color:#fff;font-size:30px}.creature:before{top:20px;left:35px}.creature:after{right:38px;bottom:25px}.pet{font-size:92px;filter:drop-shadow(0 7px 5px #4c9eb455);z-index:1}.name{font-size:22px;font-weight:800;margin:12px 0 2px}.sub{font-size:12px;color:#6894a2}.stats{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:14px}.stat{background:#e8f9f8;border-radius:13px;padding:10px}.stat small{display:block;color:#7298a3}.stat b{font-size:20px}.bar{height:8px;background:#d5e9e9;border-radius:20px;overflow:hidden;margin-top:5px}.bar i{display:block;height:100%;background:linear-gradient(90deg,#65c6dc,#8be0c8);border-radius:20px}.actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:12px}button{border:0;border-radius:14px;padding:13px 9px;font-weight:700;color:#286078;background:linear-gradient(135deg,#d8f9f4,#c8edff);box-shadow:0 3px 9px #69afbb30;font-size:14px}button:disabled{opacity:.4}.primary{background:linear-gradient(135deg,#62cbd6,#8ce0c8);color:white}.wide{width:100%;margin-top:9px}.log{background:#eaf9fa;border-radius:13px;padding:12px;font-size:13px;min-height:50px}.section{font-weight:800;margin-bottom:10px}.tiny{font-size:11px;color:#7296a2}input{border:1px solid #b9e3e6;background:#f8ffff;border-radius:10px;padding:9px;color:var(--ink);width:100%;margin-top:6px}footer{text-align:center;color:#82a9b1;font-size:10px;padding:14px}
+</style>
+</head><body>
+<header><h1>✧ 星屑メカニカ ✧</h1><p>FRUTIGER AERO · CREATURE LIFE RPG</p></header>
+<main class="wrap">
+<section class="panel">
+<div class="creature"><div class="pet" id="pet">🤖</div></div>
+<div class="name" id="petname">ルミナ</div><div class="sub" id="species">機械生命体・水属性　/　Lv.1</div>
+<label class="tiny">なまえをつける<input id="nameInput" maxlength="12" value="ルミナ"></label>
+<div class="stats">
+<div class="stat"><small>HP</small><b id="hpText">30 / 30</b><div class="bar"><i id="hpBar" style="width:100%"></i></div></div>
+<div class="stat"><small>経験値</small><b id="expText">0 / 10</b><div class="bar"><i id="expBar" style="width:0%"></i></div></div>
+<div class="stat"><small>げんき</small><b id="energy">10 / 10</b></div><div class="stat"><small>なかよし</small><b id="love">20</b></div>
+<div class="stat"><small>コイン</small><b id="coins">20 ◇</b></div><div class="stat"><small>素材</small><b id="materials">0 個</b></div>
+</div>
+<div class="actions">
+<button onclick="train()">⚙ トレーニング</button><button onclick="play()">♡ いっしょに遊ぶ</button>
+<button onclick="rest()">☾ おやすみ</button><button onclick="snack()">✧ ゼリー (5◇)</button>
+</div>
+</section>
+<section class="panel"><div class="section">◇ フィールド探索</div><div class="creature" style="height:112px;background:linear-gradient(145deg,#b8f4ed,#b9e8ff)"><div style="font-size:52px">🏝️ 💧 ✨</div></div><p class="sub" id="area">アクアガーデン — 透きとおる水の浮島</p><button class="primary wide" onclick="explore()">コンパスを持って探索する (元気 -3)</button><button class="wide" onclick="changeArea()">エリアを変更する</button></section>
+<section class="panel"><div class="section">⚔️ トレーニングバトル</div><p class="sub">野生の小型メカと練習バトル！勝つと経験値とコインを獲得。</p><div class="creature" style="height:100px"><div style="font-size:48px">🐚 VS 🤖</div></div><button class="primary wide" onclick="battle()">バトル開始 (元気 -2)</button></section>
+<section class="panel"><div class="section">📡 メッセージログ</div><div class="log" id="log">新しい仲間が目を覚ました！</div><p class="tiny" id="day">DAY 1 · データはこの端末に保存されます</p><button class="wide" onclick="resetGame()">最初からやり直す</button></section>
+<footer>STAR-DUST MECHANICA · Your little aqua companion</footer>
+</main>
+<script>
+const defaults={name:'ルミナ',level:1,exp:0,hp:30,energy:10,love:20,coins:20,materials:0,day:1,area:0};let s={...defaults,...JSON.parse(localStorage.getItem('hoshikuzu-save')||'{}')};const areas=[['アクアガーデン','透きとおる水の浮島'],['クリスタル遺跡','青く輝く古代機械の遺跡'],['スカイラグーン','雲の上に広がる空中庭園']];
+function save(msg){if(msg)document.getElementById('log').textContent=msg;localStorage.setItem('hoshikuzu-save',JSON.stringify(s));render()}
+function render(){let max=30+(s.level-1)*5;document.getElementById('petname').textContent=s.name;document.getElementById('nameInput').value=s.name;document.getElementById('species').textContent=`機械生命体・水属性　/　Lv.${s.level}`;document.getElementById('hpText').textContent=`${s.hp} / ${max}`;document.getElementById('hpBar').style.width=(s.hp/max*100)+'%';document.getElementById('expText').textContent=`${s.exp} / 10`;document.getElementById('expBar').style.width=(s.exp*10)+'%';document.getElementById('energy').textContent=s.energy+' / 10';document.getElementById('love').textContent=s.love;document.getElementById('coins').textContent=s.coins+' ◇';document.getElementById('materials').textContent=s.materials+' 個';document.getElementById('day').textContent=`DAY ${s.day} · データはこの端末に保存されます`;document.getElementById('area').textContent=areas[s.area][0]+' — '+areas[s.area][1];document.getElementById('pet').textContent=s.level>=5?'🦊':s.level>=3?'🐱':'🤖'}
+document.getElementById('nameInput').addEventListener('change',e=>{s.name=e.target.value.trim()||'ルミナ';save('名前を変更したよ！')});function gain(n){s.exp+=n;if(s.exp>=10){s.exp-=10;s.level++;s.hp=Math.min(30+(s.level-1)*5,s.hp+10);document.getElementById('log').textContent='レベルアップ！ '+s.name+'の姿が少し変化した！'} }
+function train(){if(s.energy<2)return save('元気が足りないよ。少し休もう！');s.energy-=2;gain(3);s.hp=Math.min(30+(s.level-1)*5,s.hp+1);save('トレーニング成功！ 経験値を獲得！')}
+function play(){s.love+=3;s.energy=Math.max(0,s.energy-1);save(s.name+'と遊んだ！ なかよし度が上がった！')}
+function rest(){s.energy=Math.min(10,s.energy+4);s.hp=Math.min(30+(s.level-1)*5,s.hp+5);save('ゆっくり休んで元気になった！')}
+function snack(){if(s.coins<5)return save('コインが足りないよ！');s.coins-=5;s.hp=Math.min(30+(s.level-1)*5,s.hp+10);s.energy=Math.min(10,s.energy+2);save('エネルギーゼリーを食べた！')}
+function explore(){if(s.energy<3)return save('元気が足りないよ。休んでから出発しよう！');s.energy-=3;s.materials++;s.coins+=5;s.day++;gain(2);save('探索成功！ 素材1個と5コインを発見！')}
+function changeArea(){s.area=(s.area+1)%areas.length;save('新しいエリアを発見した！')}
+function battle(){if(s.energy<2)return save('元気が足りないよ。');s.energy-=2;let power=s.level*3+Math.floor(s.love/10);if(power>=5){s.coins+=8;gain(4);s.hp=Math.max(1,s.hp-2);save('勝利！ 経験値4・コイン8を獲得！')}else{s.hp=Math.max(1,s.hp-5);save('あと少し！ トレーニングして強くなろう。')}}
+function resetGame(){if(confirm('セーブデータを消して最初から始めますか？')){s={...defaults};save('新しい冒険が始まった！')}}
+if('serviceWorker'in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});render();
+</script></body></html>
