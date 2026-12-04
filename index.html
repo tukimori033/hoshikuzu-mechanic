@@ -189,4 +189,23 @@ function explore(){if(s.energy<3)return save('元気が足りないよ。休ん�
 function battle(){if(s.energy<2)return save('元気が足りないよ。');s.energy-=2;let power=s.level*3+Math.floor(s.love/10);if(power>=5){s.coins+=8;let msg=gain(4);s.hp=Math.max(1,s.hp-2);let pool=monsters.filter(m=>m.area===s.area&&!s.discovered.includes(m.id));let enemy=pool.length?pool[Math.floor(Math.random()*pool.length)].id:monsters.filter(m=>m.area===s.area)[0].id;let found=addDiscovery(enemy);save([msg||'勝利！ 経験値4・コイン8を獲得！',found].filter(Boolean).join(' '))}else{s.hp=Math.max(1,s.hp-5);save('あと少し！ トレーニングして強くなろう。')}}
 function resetGame(){if(confirm('セーブデータを消して最初から始めますか？')){s={...defaults,discovered:['aqua']};save('新しい冒険が始まった！')}}
 if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});render();
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#b9f2f2"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon.svg">
+<title>エアロミスティーク</title>
+<style>
+:root{color-scheme:light;--ink:#24566b;--blue:#42b8cf;--mint:#8bdccf;--glass:rgba(246,255,255,.94);--edge:#72c7d0}
+*{box-sizing:border-box;image-rendering:pixelated}
+body{margin:0;font-family:"Courier New",monospace;color:var(--ink);background-color:#c8f1f2;background-image:linear-gradient(90deg,rgba(255,255,255,.22) 1px,transparent 1px),linear-gradient(rgba(255,255,255,.22) 1px,transparent 1px),linear-gradient(160deg,#d8fbf5,#bceafa 58%,#e9ffff);background-size:8px 8px,8px 8px,auto;min-height:100vh}
+header{padding:calc(16px + env(safe-area-inset-top)) 18px 14px;text-align:center;background:#eaffff;border-bottom:4px solid #72c7d0;box-shadow:0 4px 0 #a1e4e2}
+h1{margin:0;font-size:23px;letter-spacing:.08em;text-shadow:2px 2px #a4e7e2}header p{margin:5px 0 0;font-size:10px;letter-spacing:.13em;color:#5792a4}
+.wrap{max-width:560px;margin:auto;padding:14px 14px calc(28px + env(safe-area-inset-bottom))}
+.panel{background:var(--glass);border:3px solid #75cbd2;border-radius:4px;padding:14px;margin:14px 0;box-shadow:5px 5px 0 rgba(65,153,174,.22)}
+.creature{height:190px;border:3px solid #8bd6dd;border-radius:3px;background-color:#c5f5f4;background-image:linear-gradient(90deg,rgba(255,255,255,.3) 1px,transparent 1px),linear-gradient(rgba(255,255,255,.3) 1px,transparent 1px),linear-gradient(135deg,#b5eefa,#e4fff8);background-size:8px 8px,8px 8px,auto;display:grid;place-items:center;position:relative;overflow:hidden}
+.creature:before,.creature:after{content:'✦';position:absolute;color:#fff;font-size:24px;text-shadow:2px 2px #73cbd4}.creature:before{top:16px;left:25px}.creature:after{right:28px;bottom:18px}
+.pet{width:112px;height:112px;object-fit:contain;image-rendering:pixelated;filter:drop-shadow(4px 4px 0 rgba(54,128,157,.22));z-index:1}.creature.evolving .pet{animation:evolveFlash 1.25s steps(6,end)}@keyframes evolveFlash{0%{transform:scale(1);filter:brightness(1)}25%{transform:scale(1.25);filter:brightness(2) drop-shadow(0 0 12px #fff)}55%{transform:scale(.7);filter:brightness(2)}100%{transform:scale(1);filter:brightness(1)}}.evo-tag{position:absolute;z-index:2;top:8px;right:8px;background:#fff;border:2px solid #72c7d0;padding:4px 7px;font-size:10px;font-weight:bold;color:#28768a}.area-list{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:10px}.area-btn{font-size:11px;padding:10px 5px}.area-btn.selected{background:#8de1d7;border-color:#3b9eae}.area-btn:disabled{opacity:.45}.dex-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.dex-card{border:2px solid #b4e5e3;background:#e8fafa;padding:7px 4px;text-align:center;min-height:92px}.dex-card.locked{filter:grayscale(1);opacity:.5}.dex-sprite{height:42px;width:42px;object-fit:contain;image-rendering:pixelated;display:block;margin:0 auto 5px}.dex-card b{font-size:11px}.dex-card small{display:block;font-size:9px;color:#7298a3}.evo-note{font-size:11px;line-height:1.6;background:#e5fafa;border:2px dashed #82cbd1;padding:9px;margin-top:9px}
+.name{font-size:21px;font-weight:900;margin:12px 0 2px;letter-spacing:.04em}.sub{font-size:12px;color:#56899a;line-height:1.6}.stats{display:grid;grid-template-columns:1fr 1fr;gap:8px
 </script></body></html>
